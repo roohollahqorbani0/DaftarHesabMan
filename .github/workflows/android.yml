@@ -28,7 +28,9 @@ jobs:
         with:
           gradle-version: '8.9'
           cache-disabled: true
-
+      - name: Check Google Maven
+        run: |
+          curl -fIL --retry 3 --retry-delay 5 https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/8.7.3/gradle-8.7.3.pom
       - name: Build APK
         run: gradle assembleDebug
 
